@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f0e8">
+<title>Thiệp cưới | Hữu Phú & Hồng Nhung</title>
+<style>
+:root{--ink:#4d4033;--gold:#a8895e;--paper:#f8f5ef;--line:#d9cbb7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#eee8df;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.page{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 10px 50px #5a49351a}
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 22px;position:relative;background:linear-gradient(#f8f5efdc,#f8f5efeb),radial-gradient(ellipse at 50% 10%,#e6d9c6,transparent 65%)}
+.frame{border:1px solid var(--line);padding:42px 22px;width:min(100%,570px);position:relative}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:19px;background:var(--paper);padding:0 10px;left:50%;transform:translateX(-50%)}
+.frame:before{top:-12px}.frame:after{bottom:-12px}
+.kicker{letter-spacing:.28em;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(35px,8vw,60px);line-height:1.08;margin:24px 0 10px}
+.amp{font-size:28px;color:var(--gold);font-style:italic;margin:7px}
+.date{font-size:22px;letter-spacing:.12em;color:var(--gold);margin:24px 0 8px}
+.sub{font:12px Arial,sans-serif;letter-spacing:.16em;color:#88765e}
+section{padding:62px 24px;text-align:center}
+h2{font-weight:400;font-size:30px;margin:0 0 16px}
+p{line-height:1.8;margin:8px auto;max-width:540px}
+.rule{width:70px;height:1px;background:var(--gold);margin:24px auto}
+.photo{height:270px;max-width:520px;margin:24px auto;border:1px dashed #bca987;background:linear-gradient(135deg,#eee5d8,#faf8f3);display:flex;align-items:center;justify-content:center;color:#8b795f;padding:25px;font:13px Arial,sans-serif;letter-spacing:.08em}
+.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.unit{border:1px solid var(--line);min-width:78px;padding:14px 10px}
+.unit strong{display:block;font-size:27px;font-weight:400;color:var(--gold)}
+.unit span{font:10px Arial,sans-serif;letter-spacing:.12em}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+a.btn,button.btn{display:inline-block;padding:13px 20px;border:1px solid var(--gold);color:#fff;background:var(--gold);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+a.btn.secondary{background:transparent;color:var(--gold)}
+form{max-width:430px;margin:22px auto;text-align:left;font:14px Arial,sans-serif}
+label{display:block;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font:14px Arial,sans-serif}
+.note{font:11px Arial,sans-serif;color:#8b795f;line-height:1.6}
+footer{padding:36px 20px;text-align:center;background:#eee6da;color:#806d54}
+@media(max-width:480px){.hero{min-height:88vh}.frame{padding:38px 14px}.photo{height:220px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+ <div class="frame">
+  <div class="kicker">WEDDING INVITATION</div>
+  <p style="font-style:italic;color:#8d795e;margin-top:28px">Trân trọng kính mời</p>
+  <h1>Trần Hữu Phú</h1><div class="amp">&</div><h1>Nguyễn Hồng Nhung</h1>
+  <div class="rule"></div>
+  <div class="date">28 · 12 · 2026</div>
+  <div class="sub">11:00 · THỨ HAI</div>
+  <p style="margin-top:28px">Sự hiện diện của bạn là niềm vui và vinh hạnh của gia đình chúng tôi.</p>
+ </div>
+</header>
+<section>
+ <div class="kicker">OUR WEDDING DAY</div>
+ <h2>Ngày chung đôi</h2>
+ <div class="photo">KHUNG ẢNH CƯỚI<br><br>Bạn có thể bổ sung ảnh cưới sau</div>
+ <p>Chúng mình rất mong được đón tiếp bạn trong ngày vui trọng đại.</p>
+ <div id="countdown" class="count" aria-live="polite"></div>
+</section>
+<section style="background:#f0e9de">
+ <div class="kicker">THE CELEBRATION</div>
+ <h2>Tiệc cưới tại tư gia</h2>
+ <p><strong>11:00 · Thứ Hai, ngày 28 tháng 12 năm 2026</strong></p>
+ <p>Địa điểm: Tư gia</p>
+ <div class="actions"><a class="btn" href="https://maps.app.goo.gl/pG4wCDGQRAAHYiye9" target="_blank" rel="noopener">XEM BẢN ĐỒ & CHỈ ĐƯỜNG</a></div>
+</section>
+<section>
+ <div class="kicker">KINDLY REPLY</div>
+ <h2>Xác nhận tham dự</h2>
+ <p>Rất mong bạn dành chút thời gian cho chúng mình biết bạn có thể đến chung vui hay không.</p>
+ <form id="rsvp">
+  <label for="guest">Tên khách mời</label><input id="guest" required placeholder="Nhập họ và tên">
+  <label for="attendance">Bạn sẽ tham dự chứ?</label>
+  <select id="attendance"><option value="Có, tôi sẽ tham dự">Có, tôi sẽ tham dự</option><option value="Xin lỗi, tôi không thể tham dự">Xin lỗi, tôi không thể tham dự</option></select>
+  <label for="message">Lời nhắn (không bắt buộc)</label><textarea id="message" rows="3" placeholder="Gửi lời chúc đến cô dâu chú rể"></textarea>
+  <button class="btn" type="submit">GỬI XÁC NHẬN</button>
+  <p class="note">Bản xem trước này chưa kết nối hệ thống nhận phản hồi. Cần cấu hình dịch vụ RSVP trước khi gửi thiệp chính thức.</p>
+ </form>
+</section>
+<footer>
+ <div class="kicker">WITH LOVE</div>
+ <h2 style="margin:12px 0">Hữu Phú & Hồng Nhung</h2>
+ <p>Cảm ơn bạn đã dành tình cảm cho ngày vui của chúng mình.</p>
+</footer>
+</main>
+<script>
+const target = new Date('2026-12-28T11:00:00+07:00').getTime();
+function tick(){
+ const el=document.getElementById('countdown'), diff=target-Date.now();
+ if(diff<=0){el.innerHTML='<p>Ngày vui của chúng mình đã đến! ❤️</p>';return}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ el.innerHTML=`<div class="unit"><strong>${d}</strong><span>NGÀY</span></div><div class="unit"><strong>${h}</strong><span>GIỜ</span></div><div class="unit"><strong>${m}</strong><span>PHÚT</span></div><div class="unit"><strong>${s}</strong><span>GIÂY</span></div>`;
+}
+tick();setInterval(tick,1000);
+document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();alert('Cảm ơn bạn! Đây là bản xem trước; phản hồi chưa được gửi đến cô dâu chú rể.');});
+</script>
+</body>
+</html>
